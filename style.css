@@ -1,0 +1,215 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #020107; /* Fondo oscuro espacial */
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden; /* Evita scroll horizontal */
+    display: flex;
+    flex-direction: column; /* Apila todo hacia abajo en móvil */
+    align-items: center;
+    justify-content: flex-start; /* Empieza desde arriba */
+    padding-top: 100px; /* Espacio para el botón fijo */
+}
+
+/* EFECTO DE ESTRELLAS ANIMADAS */
+.stars, .twinkling {
+    position: fixed; /* Esto es la clave: fijos en la pantalla */
+    top: 0; left: 0; right: 0; bottom: 0;
+    width: 100vw; height: 100vh; /* Ocupan todo el ancho y alto visible */
+    display: block;
+    z-index: -10; /* Los mandamos bien al fondo, detrás de todo */
+}
+
+.stars {
+    /* Fondo oscuro espacial base */
+    background: #020107 url('fotos/Carina_Nebula.jpg') repeat top center; 
+    background-size: cover; /* Importante: que cubra sin estirarse */
+}
+
+.twinkling {
+    /* Estrellas titilantes transparentes */
+    background: transparent url('fotos/Carina_Nebula.jpg') repeat top center;
+    background-size: cover; /* Importante: que cubra sin estirarse */
+    animation: move-twink-back 200s linear infinite; /* Animación más fluida */
+}
+
+@keyframes move-twink-back {
+    from { background-position: 0 0; }
+    to { background-position: -10000px 5000px; }
+}
+
+/* BOTÓN MÁGICO (FIJO ARRIBA) */
+.magic {
+    background-color: #d1f2eb; /* Verde menta pastel */
+    color: #5d6d7e;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    border: 0;
+    border-radius: 50px;
+    font-size: 16px;
+    padding: 15px 35px;
+    cursor: pointer;
+    position: fixed;
+    top: 20px;
+    box-shadow: 0 4px #a3e4d7;
+    z-index: 100;
+    transition: 0.2s;
+}
+
+.magic:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+/* CONTENEDOR DE 3 COLUMNAS */
+.contenedor-principal {
+    display: flex;
+    flex-direction: column; /* Apilar hacia abajo por defecto (Móvil) */
+    align-items: center;
+    justify-content: center;
+    width: 95%;
+    max-width: 1400px;
+    z-index: 10;
+    padding: 20px 0;
+}
+
+.columna {
+    width: 100%;
+    padding: 20px 10px;
+    margin-bottom: 20px;
+}
+
+/* CARTA IZQUIERDA */
+.carta-izquierda {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    text-align: center;
+}
+
+.carta-izquierda h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.5rem;
+    color: #f2d7d5;
+}
+
+.carta-izquierda p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+/* EL ROMPECABEZAS (CENTRO) - LA SOLUCIÓN AL "XD" */
+.boxes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    height: 500px;
+    width: 500px;
+    position: relative;
+    transition: 0.6s ease-in-out; /* Animación más suave */
+    /* --- LA MAGIA ESTÁ AQUÍ --- */
+    gap: 0px; /* Empezamos juntos */
+}
+
+/* Mantenemos tu clase .big para PC, pero la anularemos en móvil */
+.boxes.big {
+    gap: 15px; /* Las separamos */
+    transform: scale(1.05); /* Las agrandamos un poquito */
+}
+
+/* EL CUADRO INDIVIDUAL (PC) */
+.box {
+    background-image: url('fotos/fondo.jpeg'); 
+    background-repeat: no-repeat;
+    background-size: 500px 500px;
+    position: relative;
+    height: 125px; /* 500 / 4 */
+    width: 125px;  /* 500 / 4 */
+    transition: 0.5s ease; /* Transición para los bordes */
+    margin: 0; /* ¡Súper importante: quitar márgenes! */
+}
+
+/* BORDES 3D PASTEL */
+.box::after {
+    content: '';
+    background-color: #f2d7d5; /* Lateral derecho */
+    position: absolute;
+    top: 8px;
+    right: -15px;
+    height: 100%;
+    width: 15px;
+    transform: skewY(45deg);
+}
+
+.box::before {
+    content: '';
+    background-color: #ebccd1; /* Base */
+    position: absolute;
+    bottom: -15px;
+    left: 8px;
+    height: 15px;
+    width: 110px;
+    transform: skewX(45deg);
+}
+
+/* FOTOS DERECHA (RECIBEN EL MISMO AMOR EN PC) */
+.fotos-derecha {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.foto-recuerdo {
+    width: 180px;
+    height: 180px;
+    margin: 10px;
+    border: 6px solid white;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+    transform: rotate(3deg);
+    overflow: hidden;
+}
+
+.foto-recuerdo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- DISEÑO PARA MÓVIL (RESPONSIVO TOTAL) --- */
+/* --- DISEÑO PARA MÓVIL (RESPONSIVO TOTAL CON MAGIA) --- */
+@media (max-width: 600px) {
+    /* ... resto del código del body y carta ... */
+
+    /* EL ROMPECABEZAS EN MÓVIL */
+    .boxes {
+        width: 280px !important;
+        height: 280px !important;
+        margin: 0 auto 30px auto;
+        /* --- LA MAGIA EN MÓVIL --- */
+        gap: 0px; /* Juntos */
+    }
+
+    /* Cuando activamos la magia en móvil */
+    .boxes.big {
+        gap: 8px; /* Separación más pequeña para móvil */
+        transform: scale(1.02); /* Agrandado mínimo */
+    }
+
+    .box {
+        width: 70px !important; /* 280 / 4 */
+        height: 70px !important;
+        background-size: 280px 280px !important;
+        margin: 0; /* Asegurar sin márgenes */
+    }
+    
+    /* ... resto del código de fotos ... */
+}
